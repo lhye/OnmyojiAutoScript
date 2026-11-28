@@ -173,8 +173,8 @@
   {
     "itemName": "flag_1_on",
     "imageName": "gi_flag_1_on.png",
-    "roiFront": "358,129,56,15",
-    "roiBack": "358,129,56,15",
+    "roiFront": "334,129,56,15",
+    "roiBack": "320,118,82,34",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "用来判断当前的列表是哪儿的"
@@ -182,8 +182,8 @@
   {
     "itemName": "flag_1_off",
     "imageName": "gi_flag_1_off.png",
-    "roiFront": "353,126,58,22",
-    "roiBack": "353,126,58,22",
+    "roiFront": "329,126,58,22",
+    "roiBack": "320,118,82,34",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"
