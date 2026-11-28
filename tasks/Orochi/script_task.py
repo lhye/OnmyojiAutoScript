@@ -251,11 +251,22 @@ class ScriptTask(GeneralBattle, GeneralInvite, GeneralBuff, GeneralRoom, GameUi,
                 unknown_click = 0
                 continue
 
-            # 队员在庭院等队长邀请: 这段时间没有任何点击, 主动刷新 stuck 计时, 否则 60s 后被误判卡死重启
-            if self.appear(self.I_CHECK_MAIN):
+            # 房间判定要放在等待页判定之前: 寿司图标在房间页也可能可见, 先确认不在房间
+            if self.is_in_room():
+                wait_invite_start = None
+                unknown_click = 0
+                self.device.stuck_record_clear()
+                if self.wait_battle(wait_time=self.config.orochi.invite_config.wait_time):
+                    self.run_general_battle(config=self.config.orochi.general_battle_config)
+                else:
+                    break
+
+            # 队员等队长邀请: 首次邀请在庭院等(庭院标志), 第一次战斗结束出来在探索界面等(顶部寿司体力图标),
+            # 两种页面都要识别; 这段时间没有任何点击, 主动刷新 stuck 计时, 否则 60s 后被误判卡死重启
+            elif self.appear(self.I_CHECK_MAIN) or self.appear(self.I_SUSHI):
                 if wait_invite_start is None:
                     wait_invite_start = datetime.now()
-                    logger.info('Member wait for invitation in yard')
+                    logger.info('Member wait for invitation')
                 waited = (datetime.now() - wait_invite_start).total_seconds()
                 if waited >= self.WAIT_INVITE_TIMEOUT:
                     logger.warning(f'Wait invitation timeout ({int(waited)}s), exit orochi task')
@@ -265,14 +276,6 @@ class ScriptTask(GeneralBattle, GeneralInvite, GeneralBuff, GeneralRoom, GameUi,
                 self.device.stuck_record_add('BATTLE_STATUS_S')
                 continue
 
-            if self.is_in_room():
-                wait_invite_start = None
-                unknown_click = 0
-                self.device.stuck_record_clear()
-                if self.wait_battle(wait_time=self.config.orochi.invite_config.wait_time):
-                    self.run_general_battle(config=self.config.orochi.general_battle_config)
-                else:
-                    break
             # 队长秒开的时候，检测是否进入到战斗中
             elif self.check_take_over_battle(False, config=self.config.orochi.general_battle_config):
                 wait_invite_start = None

@@ -33,6 +33,8 @@ class OrochiAssets:
 	I_OROCHI_CHECK_12 = RuleImage(roi_front=(929,116,100,46), roi_back=(896,100,269,84), threshold=0.8, method="Template matching", file="./tasks/Orochi/o/o_orochi_check_12.png")
 	# 虚无大蛇标志 
 	I_OROCHI_CHECK_13 = RuleImage(roi_front=(929,121,211,41), roi_back=(896,100,269,84), threshold=0.8, method="Template matching", file="./tasks/Orochi/o/o_orochi_check_13.png")
+	# 顶部寿司体力图标，探索界面/庭院通用 
+	I_SUSHI = RuleImage(roi_front=(877,14,34,35), roi_back=(820,0,180,60), threshold=0.8, method="Masked template matching", file="./tasks/Orochi/o/o_sushi.png")
 
 
 	# List Rule Assets

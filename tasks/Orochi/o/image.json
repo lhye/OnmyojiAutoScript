@@ -97,5 +97,14 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "虚无大蛇标志"
+  },
+  {
+    "itemName": "sushi",
+    "imageName": "o_sushi.png",
+    "roiFront": "877,14,34,35",
+    "roiBack": "820,0,180,60",
+    "method": "Masked template matching",
+    "threshold": 0.8,
+    "description": "顶部寿司体力图标，探索界面/庭院通用"
   }
 ]
