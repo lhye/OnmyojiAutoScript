@@ -564,10 +564,20 @@ class GeneralInvite(BaseTask, GeneralInviteAssets):
         if not self.appear(self.I_I_ACCEPT):
             return False
         logger.info('Click accept')
+        timer = Timer(30).start()
         while 1:
             self.screenshot()
             if self.is_in_room():
                 return True
+            # 队长秒开(邀请后立刻点挑战): 房间还没渲染出来就已经进战斗, 交给外层 check_take_over_battle 接管;
+            # 否则会一直卡在等房间的循环里错过整场战斗, 60s 后还会误报 GameStuckError
+            if self.appear(GeneralBattleAssets.I_BATTLE_EMBER):
+                logger.info('Battle started before room detected, hand over to takeover')
+                return False
+            # 兜底: 既没等到房间也没看到战斗, 交回主循环处理, 不要在这里空转到卡死
+            if timer.reached():
+                logger.warning('Accept invite but room not detected in 30s')
+                return False
             # 被秒开
             # https://github.com/runhey/OnmyojiAutoScript/issues/230
             if self.appear(GeneralBattleAssets.I_EXIT):
@@ -580,6 +590,9 @@ class GeneralInvite(BaseTask, GeneralInviteAssets):
                 continue
             if self.appear_then_click(self.I_I_ACCEPT, interval=1):
                 continue
+            # 等待期间主动刷新卡死计时, 避免 60s 后被误判卡死
+            self.device.stuck_record_clear()
+            self.device.stuck_record_add('BATTLE_STATUS_S')
         return True
 
     def wait_battle(self, wait_time: time) -> bool:
