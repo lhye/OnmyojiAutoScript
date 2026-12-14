@@ -121,11 +121,15 @@ class ScriptTask(GameUi, GeneralBattle, SwitchSoul, DuelAssets, SwitchOnmyoji):
             # 弹窗会挡住战斗按钮，循环里再兜底检查一次
             if self.ocr_appear_click(self.O_D_CLAIM, interval=1.2):
                 continue
-            # 战斗按钮
-            self.ui_click_until_disappear(self.I_D_BATTLE, interval=1.2)
-            self.ui_click_until_disappear(self.I_D_BATTLE2, interval=1.2)
-            # 战斗带保护的按钮
-            self.ui_click_until_disappear(self.I_D_BATTLE_PROTECT, interval=1.2)
+            # 「部分被动阴阳术已卸下」弹窗会盖住战按钮的点击, 不先关掉会连点10次触发 GameTooManyClickError
+            if self.appear(self.I_D_POPUP_YINJU):
+                self.click(self.C_D_POPUP_IGNORE, interval=1)
+                continue
+            # 战斗按钮: 每次只点一下就回到循环, 保证点战过程中弹出的弹窗能被及时处理
+            if self.appear_then_click(self.I_D_BATTLE, interval=1.2) or \
+                    self.appear_then_click(self.I_D_BATTLE2, interval=1.2) or \
+                    self.appear_then_click(self.I_D_BATTLE_PROTECT, interval=1.2):
+                continue
 
     def battle_prepare(self):
         """选式神准备斗技阶段"""

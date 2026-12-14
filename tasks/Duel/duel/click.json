@@ -10,5 +10,11 @@
     "roiFront": "105,23,52,47",
     "roiBack": "105,23,52,47",
     "description": "点击第五手上式神位置，获得式神名称"
+  },
+  {
+    "itemName": "d_popup_ignore",
+    "roiFront": "440,415,218,60",
+    "roiBack": "430,405,240,80",
+    "description": "阴阳术卸下提醒弹窗的忽略按钮"
   }
 ]

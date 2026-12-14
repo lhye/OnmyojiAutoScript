@@ -196,5 +196,14 @@
     "method": "Masked template matching",
     "threshold": 0.8,
     "description": "斗技胜利MVP分享页右下分享按钮"
+  },
+  {
+    "itemName": "d_popup_yinju",
+    "imageName": "duel_d_popup_yinju.png",
+    "roiFront": "450,293,395,60",
+    "roiBack": "430,275,440,95",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "部分被动阴阳术已卸下弹窗标题"
   }
 ]

@@ -15,6 +15,8 @@ class DuelAssets:
 	C_D_BATTLE_DATA = RuleClick(roi_front=(584,279,100,100), roi_back=(584,279,100,100), name="d_battle_data")
 	# 点击第五手上式神位置，获得式神名称 
 	C_DUEL_CLICK_5 = RuleClick(roi_front=(105,23,52,47), roi_back=(105,23,52,47), name="duel_click_5")
+	# 阴阳术卸下提醒弹窗的忽略按钮 
+	C_D_POPUP_IGNORE = RuleClick(roi_front=(440,415,218,60), roi_back=(430,405,240,80), name="d_popup_ignore")
 
 
 	# Image Rule Assets
@@ -62,6 +64,8 @@ class DuelAssets:
 	I_D_TRY = RuleImage(roi_front=(667,356,111,30), roi_back=(667,356,111,30), threshold=0.8, method="Template matching", file="./tasks/Duel/duel/duel_d_try.png")
 	# 斗技胜利MVP分享页右下分享按钮 
 	I_D_VICTORY_SHARE = RuleImage(roi_front=(1100,580,90,120), roi_back=(1080,560,130,160), threshold=0.8, method="Masked template matching", file="./tasks/Duel/duel/duel_d_victory_share.png")
+	# 部分被动阴阳术已卸下弹窗标题 
+	I_D_POPUP_YINJU = RuleImage(roi_front=(450,293,395,60), roi_back=(430,275,440,95), threshold=0.8, method="Template matching", file="./tasks/Duel/duel/duel_d_popup_yinju.png")
 
 
 	# Ocr Rule Assets
